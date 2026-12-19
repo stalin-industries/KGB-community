@@ -143,6 +143,12 @@
   .news-post .np-text{font-size:15px;color:var(--text);white-space:pre-wrap;word-break:break-word;}
   .news-post .np-media{margin-top:12px;display:grid;gap:10px;}
   .news-post .np-media img,.news-post .np-media video{max-width:100%;border-radius:10px;border:1px solid var(--line);}
+  .news-post .np-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;}
+  .news-post .np-del{
+    flex:0 0 auto;background:transparent;color:var(--red);border:1px solid var(--line);
+    border-radius:7px;padding:3px 12px;font-size:12.5px;cursor:pointer;transition:.15s;
+  }
+  .news-post .np-del:hover{background:var(--red);color:#fff;border-color:var(--red);}
   .news-empty{text-align:center;color:var(--muted);padding:40px 0;}
   /* Admin form */
   .news-admin{margin-top:26px;padding-top:22px;border-top:1px dashed var(--line);}
@@ -435,7 +441,9 @@
         }).join('') + '</div>';
       }
       var date = p.date || '';
-      return '<li class="news-post"><div class="np-meta">'+esc(date)+'</div>'+
+      var key = p.ts || 0;
+      return '<li class="news-post"><div class="np-head"><div class="np-meta">'+esc(date)+'</div>'+
+             '<button class="np-del" data-ts="'+key+'">✕ Удалить</button></div>'+
              '<h3>'+esc(p.title)+'</h3><div class="np-text">'+esc(p.text)+'</div>'+media+'</li>';
     }).join('');
   }
@@ -491,6 +499,39 @@
       });
     });
   });
+
+  listEl.addEventListener('click', function(ev){
+    var del = ev.target.closest ? ev.target.closest('.np-del') : null;
+    if(!del) return;
+    var key = Number(del.getAttribute('data-ts'));
+    var pass = window.prompt('Введите пароль администратора для удаления:');
+    if(pass === null) return;
+    if(pass !== NEWS_ADMIN_PASS){ alert('Неверный пароль.'); return; }
+    deletePost(key);
+  });
+
+  function deletePost(key){
+    var url = 'https://api.jsonbin.io/v3/b/' + NEWS_BIN_ID;
+    var h = new Headers();
+    if(NEWS_API_KEY) h.set('X-Master-Key', NEWS_API_KEY);
+    h.set('Content-Type','application/json');
+    fetch(url, {method:'GET', headers:h})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(data){
+        var arr = (data && data.record && data.record.posts) ? data.record.posts : [];
+        if(!key){ return arr; }
+        var next = arr.filter(function(p){ return (p.ts||0) !== key; });
+        if(next.length === arr.length){ throw new Error('Новость не найдена.'); }
+        return fetch(url, {method:'PUT', headers:h, body: JSON.stringify({posts: next})});
+      })
+      .then(function(r){ if(r && r.ok===false) throw new Error('HTTP '+r.status); return r.json(); })
+      .then(function(){
+        loadPosts();
+      })
+      .catch(function(err){
+        alert('Ошибка удаления: '+err.message);
+      });
+  }
 
   function publish(media, _){
     var post = {
