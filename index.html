@@ -266,6 +266,7 @@
   <div class="tabbar" role="tablist">
     <div class="tab active" data-panel="home" role="tab">🏠 Главная</div>
     <div class="tab" data-panel="news" role="tab">Новости</div>
+    <div class="tab" data-panel="application" role="tab">Подать анкету</div>
     <div class="tab" data-panel="about" role="tab">О Сообществе</div>
     <div class="tab" data-panel="features" role="tab">Что у нас</div>
     <div class="tab" data-panel="guide" role="tab">Руководство</div>
@@ -285,7 +286,7 @@
   <h2>КГБ · РП Сообщество</h2>
   <div class="sub">Ролевое игровое сообщество по мотивам Советского Союза</div>
   <p>Играем в текстовые ролевые игры с атмосферой СССР: сюжетные миссии, задания, внутренние звания и командные события. У нас дружное комьюнити и понятные правила.</p>
-  <a class="btn" href="https://docs.google.com/forms/d/1UgWBv1_6oBAs40sovDWmzaKS-eDM3ezkCInGSo5mSy4/edit" target="_blank" rel="noopener">Подать анкету</a>
+  <a class="btn" href="#" onclick="event.preventDefault();window.selectPanel('application');">Подать анкету</a>
 </section>
 </div>
 
@@ -310,6 +311,16 @@
       <button class="na-btn" id="naPublish">Опубликовать</button>
       <div class="na-msg" id="naMsg"></div>
     </div>
+  </div>
+</section>
+</div>
+
+<div class="tab-panel" id="panel-application">
+<section class="application" id="application">
+  <h2 class="sec-title">Подать анкету</h2>
+  <p class="sec-lead">Заполните электронное заявление, чтобы вступить в наши ряды</p>
+  <div style="max-width:820px;margin:0 auto;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.45);">
+    <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSdMeJIKJKc6U_M8Tikh8YbXFJz42xTHrHme00QMo3-r4xwvTA/viewform?embedded=true" width="100%" height="1600" frameborder="0" marginheight="0" marginwidth="0" style="border:none;display:block;">Загрузка формы…</iframe>
   </div>
 </section>
 </div>
@@ -400,7 +411,10 @@
   function select(name){
     tabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('data-panel')===name); });
     panels.forEach(function(p){ p.classList.toggle('active', p.id==='panel-'+name); });
+    var snow = document.querySelector('.snowflakes');
+    if(snow){ snow.style.display = (name==='application') ? 'none' : ''; }
   }
+  window.selectPanel = select;
   tabs.forEach(function(t){
     t.addEventListener('click', function(){ select(t.getAttribute('data-panel')); });
   });
