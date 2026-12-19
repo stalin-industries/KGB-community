@@ -103,6 +103,39 @@
   }
   footer span{color:var(--gold);}
 
+  /* Browser-style tabs */
+  .tabbar{
+    background:var(--bg2);border-bottom:1px solid var(--line);
+    display:flex;align-items:flex-end;gap:4px;overflow-x:auto;
+    padding:8px 12px 0;
+  }
+  .tab{
+    flex:0 0 auto;display:flex;align-items:center;gap:8px;
+    background:#1a1c1f;color:var(--muted);
+    border:1px solid var(--line);border-bottom:none;
+    border-top-left-radius:9px;border-top-right-radius:9px;
+    padding:7px 14px;font-size:13.5px;cursor:pointer;
+    user-select:none;white-space:nowrap;transition:.15s;
+  }
+  .tab:hover{background:#23262b;color:var(--text);}
+  .tab.active{
+    background:var(--bg);color:var(--gold);
+    border-color:var(--line);position:relative;font-weight:700;
+  }
+  .tab.active::after{
+    content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--bg);
+  }
+  .tab .t-close{margin-left:4px;color:var(--muted);font-size:14px;line-height:1;}
+  .tab .t-close:hover{color:var(--red);}
+  .tab-plus{
+    flex:0 0 auto;background:transparent;color:var(--muted);
+    border:none;font-size:20px;cursor:pointer;padding:0 8px 6px;line-height:1;
+  }
+  .tab-plus:hover{color:var(--gold);}
+  .tab-panel{display:none;}
+  .tab-panel.active{display:block;}
+  .tab-panel .wrapped{padding-top:40px;}
+
   /* Руководство */
   .orn{
     display:flex;align-items:center;justify-content:center;gap:2px;
@@ -125,6 +158,8 @@
   @media(max-width:600px){
     nav{display:none;}
     section{padding:40px 16px;}
+    .brand h1{font-size:15px;letter-spacing:2px;}
+    .tab{padding:7px 10px;font-size:12.5px;}
   }
 </style>
 </head>
@@ -172,15 +207,18 @@
       <h1>КГБ — РП Сообщество</h1>
       <p>игровое сообщество по мотивам СССР</p>
     </div>
-    <nav>
-      <a href="#about">О Сообществе</a>
-      <a href="#features">Что у нас</a>
-      <a href="#guide">Руководство</a>
-      <a href="#join">Вступить</a>
-    </nav>
+    </div>
+  <div class="tabbar" role="tablist">
+    <div class="tab active" data-panel="home" role="tab">🏠 Главная</div>
+    <div class="tab" data-panel="about" role="tab">О Сообществе</div>
+    <div class="tab" data-panel="features" role="tab">Что у нас</div>
+    <div class="tab" data-panel="guide" role="tab">Руководство</div>
+    <div class="tab" data-panel="join" role="tab">Вступить</div>
+    <div class="tab-plus" title="Открыть сайт">+</div>
   </div>
 </header>
 
+<div class="tab-panel active" id="panel-home">
 <section class="hero">
 <style>.ny-banner{position:relative;display:inline-block;margin:16px auto;color:#fff;font-weight:800;font-size:20px;letter-spacing:2px;padding:12px 48px;background:linear-gradient(180deg,#d42a1e,#a3120a);box-shadow:0 6px 20px rgba(0,0,0,.5),0 0 0 3px rgba(214,178,94,.55);text-shadow:0 1px 3px rgba(0,0,0,.5);}
 .ny-banner::before,.ny-banner::after{content:"";position:absolute;top:0;bottom:0;width:40px;}
@@ -194,13 +232,17 @@
   <p>Играем в текстовые ролевые игры с атмосферой СССР: сюжетные миссии, задания, внутренние звания и командные события. У нас дружное комьюнити и понятные правила.</p>
   <a class="btn" href="https://docs.google.com/forms/d/1UgWBv1_6oBAs40sovDWmzaKS-eDM3ezkCInGSo5mSy4/edit" target="_blank" rel="noopener">Подать анкету</a>
 </section>
+</div>
 
+<div class="tab-panel" id="panel-about">
 <section class="about" id="about">
   <h2 class="sec-title">О Сообществе КГБ</h2>
   <p>Мы — Комитет Государственной Безопасности! Элитное подразделение, вступайте в наши ряды: вас ждут звания, система повышений и множество нового.</p>
   <p>Наше сообщество вдохновлено эпохой СССР — но взглядом из будущего. Мы храним верность Союзу и Иосифу Виссарионовичу Сталину, и работаем во благо государства.</p>
 </section>
+</div>
 
+<div class="tab-panel" id="panel-features">
 <section id="features">
   <h2 class="sec-title">Что у нас</h2>
   <p class="sec-lead">Всё, чтобы погрузиться в игру</p>
@@ -227,7 +269,9 @@
     </div>
   </div>
 </section>
+</div>
 
+<div class="tab-panel" id="panel-guide">
 <section id="guide">
   <h2 class="sec-title">Руководство СССР</h2>
   <div class="orn"><span>❆</span><span>├</span><span>─</span><span>─</span><span>╢</span><span>╲</span><span>╱</span><span>╟</span><span>─</span><span>─</span><span>┤</span><span>❆</span></div>
@@ -254,17 +298,38 @@
 
   <div class="orn"><span>❆</span><span>├</span><span>─</span><span>─</span><span>╢</span><span>╱</span><span>╲</span><span>╟</span><span>─</span><span>─</span><span>┤</span><span>❆</span></div>
 </section>
+</div>
 
+<div class="tab-panel" id="panel-join">
 <section class="join" id="join">
   <h2 class="sec-title">Готовы присоединиться?</h2>
   <p class="sec-lead" style="color:#e8c98a;">Найдём вам место в нашем сообществе.</p>
   <p style="max-width:560px;margin:0 auto 24px;color:#f0ece4;">Напишите нам, чтобы попасть в игру — расскажем правила и поможем начать. У нас интересно и атмосферно!</p>
   <a class="btn" href="https://docs.google.com/forms/d/1UgWBv1_6oBAs40sovDWmzaKS-eDM3ezkCInGSo5mSy4/edit" target="_blank" rel="noopener">Подать анкету</a>
 </section>
+</div>
 
 <footer>
   <p>© 2026 <span>КГБ — РП Сообщество</span>. Игровое сообщество. Всё, что здесь происходит — вымысел и игра.</p>
 </footer>
+
+<script>
+(function(){
+  var tabs = document.querySelectorAll('.tab[data-panel]');
+  var panels = document.querySelectorAll('.tab-panel');
+  function select(name){
+    tabs.forEach(function(t){ t.classList.toggle('active', t.getAttribute('data-panel')===name); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.id==='panel-'+name); });
+  }
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){ select(t.getAttribute('data-panel')); });
+  });
+  // Открыть адрес анкеты через "+"
+  document.querySelector('.tab-plus').addEventListener('click', function(){
+    window.open('https://docs.google.com/forms/d/1UgWBv1_6oBAs40sovDWmzaKS-eDM3ezkCInGSo5mSy4/edit', '_blank');
+  });
+})();
+</script>
 
 </body>
 </html>
